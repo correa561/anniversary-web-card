@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>4 anos com a gatona ❤️</title>   <!-- Altera o título da página -->
+
+  <!-- Favicon: coração vermelho em SVG inline -->
+  <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e11d48' d='M12 21s-7.5-4.6-10-9.3C.3 8.5 2 4.5 5.8 4.1 8.2 3.8 10.4 5 12 7c1.6-2 3.8-3.2 6.2-2.9C22 4.5 23.7 8.5 22 11.7 19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Dancing Script (manuscrita) + Quicksand (arredondada) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+
+
+  <!-- ==========================================================
+       SPRITE DE ÍCONES SVG (caveirinha, laço, coração, estrela)
+       Use em qualquer lugar com: <svg><use href="#ico-heart"/></svg>
+       ========================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Caveirinha fofa com lacinho rosa -->
+      <symbol id="ico-skull" viewBox="0 0 64 64">
+        <path d="M32 9C19 9 10 18 10 30c0 7 3 12 8 15v5a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-5c5-3 8-8 8-15C54 18 45 9 32 9z"
+              fill="#fff" stroke="#1b1320" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="31" rx="5" ry="6" fill="#1b1320"/>
+        <ellipse cx="40" cy="31" rx="5" ry="6" fill="#1b1320"/>
+        <circle cx="22.5" cy="29" r="1.6" fill="#fff"/>
+        <circle cx="38.5" cy="29" r="1.6" fill="#fff"/>
+        <path d="M32 38.5l-2.6 4h5.2z" fill="#1b1320"/>
+        <path d="M27 48v6M32 48v6M37 48v6" stroke="#1b1320" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- lacinho -->
+        <path d="M46 12l-9-5q-2 5 0 10z M46 12l9-5q2 5 0 10z" fill="#ff5fa2" stroke="#1b1320" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="46" cy="12" r="3" fill="#ff5fa2" stroke="#1b1320" stroke-width="2"/>
+      </symbol>
+
+      <!-- Laço -->
+      <symbol id="ico-bow" viewBox="0 0 64 40">
+        <path d="M32 20L6 5Q1 20 6 35Z M32 20L58 5Q63 20 58 35Z" fill="currentColor" stroke="#1b1320" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="32" cy="20" r="6.5" fill="currentColor" stroke="#1b1320" stroke-width="2.5"/>
+      </symbol>
+
+      <!-- Coração -->
+      <symbol id="ico-heart" viewBox="0 0 24 24">
+        <path d="M12 21s-7.5-4.6-10-9.3C.3 8.5 2 4.5 5.8 4.1 8.2 3.8 10.4 5 12 7c1.6-2 3.8-3.2 6.2-2.9C22 4.5 23.7 8.5 22 11.7 19.5 16.4 12 21 12 21z" fill="currentColor"/>
+      </symbol>
+
+      <!-- Estrela -->
+      <symbol id="ico-star" viewBox="0 0 24 24">
+        <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="currentColor"/>
+      </symbol>
+
+      <!-- Play / Pause (botão de música) -->
+      <symbol id="ico-music" viewBox="0 0 24 24">
+        <path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3" fill="currentColor"/>
+        <circle cx="18" cy="16" r="3" fill="currentColor"/>
+      </symbol>
+      <symbol id="ico-pause" viewBox="0 0 24 24">
+        <rect x="6" y="4" width="4" height="16" rx="1.5" fill="currentColor"/>
+        <rect x="14" y="4" width="4" height="16" rx="1.5" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+
+  <!-- ==========================================================
+       MÚSICA DE FUNDO
+       👉 Para trocar a música, altere o nome do arquivo no "src" abaixo.
+          Ex.: src="assets/musica/nossa-musica.mp3"
+          nome do arquivo de musica deve ser "musica.mp3" e deve estar na pasta "assets"
+       ========================================================== -->
+  <audio id="bg-music" src="assets/musica/musica.mp3" loop preload="auto"></audio>
+
+
+  <!-- ==========================================================
+       1) TELA INICIAL — ENVELOPE INTERATIVO
+       ========================================================== -->
+  <section id="intro" class="intro" aria-label="Cartão de abertura">
+
+    <!-- Decoração de fundo -->
+    <div class="intro__deco" aria-hidden="true">
+      <svg class="deco deco--skull d1"><use href="#ico-skull"/></svg>
+      <svg class="deco deco--star d2"><use href="#ico-star"/></svg>
+      <svg class="deco deco--heart d3"><use href="#ico-heart"/></svg>
+      <svg class="deco deco--bow d4"><use href="#ico-bow"/></svg>
+      <svg class="deco deco--star d5"><use href="#ico-star"/></svg>
+      <svg class="deco deco--heart d6"><use href="#ico-heart"/></svg>
+    </div>
+
+    <!-- Envelope (clicável) -->
+    <button id="envelope" class="envelope" type="button" aria-label="Abrir o cartão">
+      <span class="envelope__back"></span>
+      <span class="envelope__peek">
+        <svg><use href="#ico-heart"/></svg>
+      </span>
+      <span class="envelope__front">
+        <!-- Altera o título da página -->
+        <span class="envelope__title">Feliz aniversário de namoro</span>
+        <span class="envelope__subtitle">4 anos juntos ❤️</span> 
+      </span>
+      <span class="envelope__flap"></span>
+      <span class="envelope__seal">
+        <svg><use href="#ico-skull"/></svg>
+      </span>
+    </button>
+    <p class="intro__hint" id="intro-hint">toque para abrir 💌</p>
+
+    <!-- Carta revelada após abrir o envelope -->
+    <div id="letter" class="letter" aria-hidden="true">
+      <div class="letter__paper">
+        <svg class="letter__bow" aria-hidden="true"><use href="#ico-bow"/></svg>
+
+        <!-- 📸 Foto de capa (aparece ao abrir o cartão) -->
+        <figure class="letter__photo">
+          <img src="assets/fotos/foto-capa.jpg" alt="Nós dois" data-fallback="foto-capa.jpg" />
+        </figure>
+
+        <!-- ======================================================
+             ✍️ CARTA ROMÂNTICA — edite as frases à vontade aqui!
+             Cada <p> é um parágrafo.
+             ====================================================== -->
+        <div class="letter__text">
+          <h2 class="letter__greeting">Minha gatona,</h2>
+
+          <p>Hoje faz <strong>4 anos</strong> que a minha vida ganhou uma encrenquinha. Quatro anos desde
+            aquele 03 de dezembro em que eu nem imaginava que estava começando a coisa mais bonita
+            que já me aconteceu.</p>
+
+          <p>Nesse tempo a gente riu até doer a barriga, chorou junto, brigou por bobeira e fez as pazes
+            mais rápido do que qualquer briga merecia. A gente cresceu — e cresceu <em>junto</em>.
+            E em cada fase, cada mudança, cada dia comum, você foi o meu lugar seguro.</p>
+
+          <p>Eu amo o jeito que você me olha quando acha que eu não estou vendo, amo a sua risada,
+            o seu abraço que conserta qualquer dia ruim, e até as suas manias (sim, todas elas).
+            Você é fofa e marrenta, doce e brava, delicada e forte ( olha esses biceps! )— e eu amo cada pedacinho disso.</p>
+
+          <p>Obrigado por me escolher todos os dias. Obrigado pela paciência, pelo carinho e por
+            acreditar em nós mesmo quando foi difícil. Se eu pudesse voltar no tempo, eu escolheria
+            você de novo — mil vezes, sem pensar duas x.</p>
+
+          <p>Que venham mais aniversários, mais viagens, mais sonhos realizados e mais domingos
+            preguiçosos do seu lado. Esses 4 anos foram só o começo da nossa história.</p>
+
+          <p class="letter__sign">Com todo o meu amor, hoje e sempre,<br/>
+            <span>tinho ❤️</span></p>
+        </div>
+
+        <button id="btn-continue" class="btn btn--primary" type="button">
+          Continuar para nossas memórias ❤️
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       2) CONTEÚDO PRINCIPAL
+       ========================================================== -->
+  <main id="main" class="main" aria-hidden="true">
+
+    <!-- ---------- HERO ---------- -->
+    <header class="hero">
+      <div class="hero__hearts" id="floating-hearts" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <!-- Altera a data e o nome carinhoso de sua amada -->
+        <svg class="hero__skull" aria-hidden="true"><use href="#ico-skull"/></svg>
+        <p class="hero__kicker">03.12.2022 &nbsp;→&nbsp; para sempre</p>
+        <h1 class="hero__title">4 anos com a gatona ❤️</h1>
+        <p class="hero__subtitle">Um cantinho na internet só pra gente.</p>
+        <p class="hero__badge" id="anniversary-badge"></p>
+      </div>
+
+      <a href="#contador" class="hero__scroll" aria-label="Rolar para baixo">
+        <span></span>
+      </a>
+    </header>
+
+
+    <!-- ---------- CONTADOR ---------- -->
+    <section id="contador" class="section counter">
+      <h2 class="section__title">
+        <svg aria-hidden="true"><use href="#ico-star"/></svg>
+        Estamos juntos há
+        <svg aria-hidden="true"><use href="#ico-star"/></svg>
+      </h2>
+
+      <div class="counter__grid">
+        <div class="counter__item"><span class="counter__num" id="c-years">0</span><span class="counter__label">anos</span></div>
+        <div class="counter__item"><span class="counter__num" id="c-months">0</span><span class="counter__label">meses</span></div>
+        <div class="counter__item"><span class="counter__num" id="c-days">0</span><span class="counter__label">dias</span></div>
+        <div class="counter__item"><span class="counter__num" id="c-hours">00</span><span class="counter__label">horas</span></div>
+        <div class="counter__item"><span class="counter__num" id="c-minutes">00</span><span class="counter__label">minutos</span></div>
+        <div class="counter__item"><span class="counter__num" id="c-seconds">00</span><span class="counter__label">segundos</span></div>
+      </div>
+      <p class="counter__note">…e contando cada segundo do seu lado.</p>
+    </section>
+
+
+    <!-- ---------- CARROSSEL ---------- -->
+    <section class="section gallery">
+      <h2 class="section__title">
+        <svg aria-hidden="true"><use href="#ico-heart"/></svg>
+        Nossas memórias
+        <svg aria-hidden="true"><use href="#ico-heart"/></svg>
+      </h2>
+
+      <div class="carousel" id="carousel">
+        <div class="carousel__frame">
+          <svg class="carousel__bow" aria-hidden="true"><use href="#ico-bow"/></svg>
+
+          <div class="carousel__viewport">
+            <!-- ======================================================
+                 📸 SLIDES DO CARROSSEL
+                 • Para ADICIONAR uma foto: copie um bloco <figure class="slide">…</figure>
+                   inteiro, cole abaixo do último e troque o "src" (ex.: foto6.jpg) e a legenda.
+                 • Para REMOVER uma foto: apague o bloco <figure class="slide">…</figure> dela.
+                 • As bolinhas indicadoras são criadas automaticamente pelo script.js.
+                 • As fotos ficam em: assets/fotos/
+                 ====================================================== -->
+            <div class="carousel__track" id="carousel-track">
+
+              <figure class="slide">
+                <img src="assets/fotos/foto-1.jpg" alt="Memória 1" data-fallback="foto-1.jpg" />
+                <figcaption>O começo de tudo — e eu já sabia que era você. 💕</figcaption>
+              </figure>
+
+              <figure class="slide">
+                <img src="assets/fotos/foto-2.jpg" alt="Memória 2" data-fallback="foto-2.jpg" />
+                <figcaption>Seu sorriso continua sendo meu lugar favorito.</figcaption>
+              </figure>
+
+              <figure class="slide">
+                <img src="assets/fotos/foto-3.jpg" alt="Memória 3" data-fallback="foto-3.jpg" />
+                <figcaption>Qualquer lugar vira especial quando é com você.</figcaption>
+              </figure>
+
+              <figure class="slide">
+                <img src="assets/fotos/foto-4.jpg" alt="Memória 4" data-fallback="foto-4.jpg" />
+                <figcaption>Nós dois contra o mundo (e a gente ganha, como não ganha com esses biceps). 🖤</figcaption>
+              </figure>
+
+              <figure class="slide">
+                <img src="assets/fotos/foto-5.jpg" alt="Memória 5" data-fallback="foto-5.jpg" />
+                <figcaption>4 anos, e eu ainda me apaixono todo dia.</figcaption>
+              </figure>
+
+              <!-- ⬇️ Exemplo para adicionar mais uma foto (descomente e ajuste):
+              <figure class="slide">
+                <img src="assets/fotos/foto6.jpg" alt="Memória 6" data-fallback="foto6.jpg" />
+                <figcaption>Sua legenda romântica aqui.</figcaption>
+              </figure>
+              -->
+
+            </div>
+          </div>
+
+          <button class="carousel__btn carousel__btn--prev" id="carousel-prev" type="button" aria-label="Foto anterior">‹</button>
+          <button class="carousel__btn carousel__btn--next" id="carousel-next" type="button" aria-label="Próxima foto">›</button>
+        </div>
+
+        <div class="carousel__dots" id="carousel-dots" role="tablist" aria-label="Escolher foto"></div>
+      </div>
+    </section>
+
+
+    <!-- ---------- MOTIVOS ---------- -->
+    <section class="section reasons">
+      <h2 class="section__title">
+        <svg aria-hidden="true"><use href="#ico-bow"/></svg>
+        Pequenos motivos que me fazem te amar cada dia mais
+        <svg aria-hidden="true"><use href="#ico-bow"/></svg>
+      </h2>
+      <p class="section__hint">toque nos cartões 💌</p>
+
+      <!-- Cada .reason é um card que vira ao tocar. Edite os textos à vontade. -->
+      <div class="reasons__grid">
+        <button class="reason" type="button">
+          <span class="reason__inner">
+            <span class="reason__front"><svg><use href="#ico-heart"/></svg><b>01</b><small>o seu sorriso</small></span>
+            <span class="reason__back">Porque quando você sorri, o dia mais cinza do mundo fica cor-de-rosa.</span>
+          </span>
+        </button>
+        <button class="reason" type="button">
+          <span class="reason__inner">
+            <span class="reason__front"><svg><use href="#ico-skull"/></svg><b>02</b><small>a sua marra</small></span>
+            <span class="reason__back">Porque você é fofa e brava ao mesmo tempo — e isso me desmonta inteirinho.</span>
+          </span>
+        </button>
+        <button class="reason" type="button">
+          <span class="reason__inner">
+            <span class="reason__front"><svg><use href="#ico-star"/></svg><b>03</b><small>o seu abraço</small></span>
+            <span class="reason__back">Porque o seu abraço é o único lugar onde o mundo inteiro fica em silêncio.</span>
+          </span>
+        </button>
+        <button class="reason" type="button">
+          <span class="reason__inner">
+            <span class="reason__front"><svg><use href="#ico-bow"/></svg><b>04</b><small>o seu cuidado</small></span>
+            <span class="reason__back">Porque você cuida de mim nos detalhes que ninguém mais repara.</span>
+          </span>
+        </button>
+        <button class="reason" type="button">
+          <span class="reason__inner">
+            <span class="reason__front"><svg><use href="#ico-heart"/></svg><b>05</b><small>a sua força</small></span>
+            <span class="reason__back">Porque você é a pessoa mais forte que eu conheço, e me inspira todos os dias.</span>
+          </span>
+        </button>
+        <button class="reason" type="button">
+          <span class="reason__inner">
+            <span class="reason__front"><svg><use href="#ico-star"/></svg><b>06</b><small>o nosso futuro</small></span>
+            <span class="reason__back">Porque quando eu penso no meu futuro, é sempre você que está nele.</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ---------- RODAPÉ ---------- -->
+    <footer class="footer">
+      <svg class="footer__skull" aria-hidden="true"><use href="#ico-skull"/></svg>
+      <p>Feito com todo o meu amor, só pra você.</p>
+      <p class="footer__date">03.12.2022 — 03.12.2026 — e muito mais ❤️</p>
+    </footer>
+  </main>
+
+
+  <!-- ==========================================================
+       BOTÃO FLUTUANTE DE MÚSICA
+       ========================================================== -->
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Pausar música" aria-pressed="true">
+    <svg class="music-toggle__icon music-toggle__icon--on"><use href="#ico-pause"/></svg>
+    <svg class="music-toggle__icon music-toggle__icon--off"><use href="#ico-music"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
